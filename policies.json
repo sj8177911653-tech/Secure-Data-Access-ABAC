@@ -1,0 +1,66 @@
+
+{
+    "policy_name": "Secure Multi-Tenant ABAC Policy",
+    "version": "1.0",
+    "default_decision": "DENY",
+    "environment": {
+        "require_secure_connection": true,
+        "allowed_start_hour": 8,
+        "allowed_end_hour": 20
+    },
+    "actions": [
+        "read",
+        "write",
+        "delete"
+    ],
+    "clearance_levels": {
+        "low": 1,
+        "medium": 2,
+        "high": 3
+    },
+    "resources": {
+        "sales": {
+            "department": "Sales",
+            "classification": "medium"
+        },
+        "finance": {
+            "department": "Finance",
+            "classification": "high"
+        },
+        "employees": {
+            "department": "IT",
+            "classification": "high"
+        },
+        "customers": {
+            "department": "Sales",
+            "classification": "medium"
+        }
+    },
+    "rules": [
+        {
+            "name": "Active User Check",
+            "attribute": "user.active",
+            "required": true
+        },
+        {
+            "name": "Tenant Isolation",
+            "attribute": "user.tenant_id",
+            "required": true
+        },
+        {
+            "name": "Department Authorization",
+            "attribute": "user.department",
+            "required": true
+        },
+        {
+            "name": "Security Clearance",
+            "attribute": "user.clearance",
+            "required": true
+        },
+        {
+            "name": "Secure Environment",
+            "attribute": "environment.secure_connection",
+            "required": true
+        }
+    ]
+}

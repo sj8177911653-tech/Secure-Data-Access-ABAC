@@ -1,0 +1,49 @@
+
+{
+    "users": [
+        {
+            "user_id": "U001",
+            "name": "Admin User",
+            "department": "IT",
+            "organization": "TechCorp",
+            "role": "admin",
+            "clearance": "high",
+            "tenant_id": "T001",
+            "location": "India",
+            "active": true
+        },
+        {
+            "user_id": "U002",
+            "name": "Sales Manager",
+            "department": "Sales",
+            "organization": "TechCorp",
+            "role": "manager",
+            "clearance": "medium",
+            "tenant_id": "T001",
+            "location": "India",
+            "active": true
+        },
+        {
+            "user_id": "U003",
+            "name": "Finance Analyst",
+            "department": "Finance",
+            "organization": "TechCorp",
+            "role": "analyst",
+            "clearance": "medium",
+            "tenant_id": "T001",
+            "location": "India",
+            "active": true
+        },
+        {
+            "user_id": "U004",
+            "name": "External Partner",
+            "department": "External",
+            "organization": "PartnerOne",
+            "role": "partner",
+            "clearance": "low",
+            "tenant_id": "T002",
+            "location": "India",
+            "active": true
+        }
+    ]
+}

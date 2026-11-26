@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Data Access | ABAC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Secure Data Access Layer</h1>
+        <p>Attribute-Based Access Control (ABAC) Dashboard</p>
+        <span class="status">● Security System Active</span>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Registered Users</h3>
+            <h2>{{ users|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Protected Tables</h3>
+            <h2>{{ tables|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Recent Audit Records</h3>
+            <h2>{{ logs|length }}</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Access Control Request</h2>
+        <p>Select a user, data resource and requested action.</p>
+
+        <form method="POST">
+
+            <label>Select User</label>
+            <select name="user_id" required>
+                {% for user in users %}
+                <option value="{{ user.user_id }}"
+                    {% if selected_user == user.user_id %}selected{% endif %}>
+                    {{ user.name }} ({{ user.role }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Data Table</label>
+            <select name="resource" required>
+                {% for table in tables %}
+                <option value="{{ table }}"
+                    {% if selected_table == table %}selected{% endif %}>
+                    {{ table|capitalize }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Action</label>
+            <select name="action" required>
+                {% for action in actions %}
+                <option value="{{ action }}"
+                    {% if selected_action == action %}selected{% endif %}>
+                    {{ action|capitalize }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Evaluate Access Request</button>
+
+        </form>
+    </section>
+
+    {% if result %}
+    <section class="result-panel">
+
+        <h2>Policy Evaluation Result</h2>
+
+        {% if result.decision == "ALLOW" %}
+            <div class="decision allow">
+                ✓ ACCESS ALLOWED
+            </div>
+        {% else %}
+            <div class="decision deny">
+                ✕ ACCESS DENIED
+            </div>
+        {% endif %}
+
+        <h3>Decision Details</h3>
+
+        <ul>
+            {% for reason in result.reasons %}
+            <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+    </section>
+    {% endif %}
+
+    {% if result and result.decision == "ALLOW" and selected_action == "read" %}
+    <section class="panel">
+        <h2>Authorized Data Records</h2>
+
+        {% if records %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in records[0].keys() %}
+                        <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        {% for value in record.values() %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p>No records available for this user.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="panel">
+        <h2>Access Audit Logs</h2>
+        <p>Latest access decisions recorded by the security system.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>User</th>
+                        <th>Resource</th>
+                        <th>Action</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp }}</td>
+                        <td>{{ log.user_name }}</td>
+                        <td>{{ log.resource }}</td>
+                        <td>{{ log.action }}</td>
+                        <td>
+                            <span class="{{ 'allowed' if log.decision == 'ALLOW' else 'denied' }}">
+                                {{ log.decision }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No audit records available yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>Secure Data Access Layer | ABAC Project</p>
+        <p>Policy-Based Data Protection System</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
